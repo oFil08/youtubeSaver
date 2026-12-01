@@ -1,0 +1,8 @@
+yt_dlp
+tkinter
+os
+pathlib
+threading
+re
+winreg
+sys
