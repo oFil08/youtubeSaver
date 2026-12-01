@@ -241,6 +241,9 @@ download_btn.pack(
     ipady=5
 )
 
+def on_close():
+    root.destroy()
 
-# Start application
+root.protocol("WM_DELETE_WINDOW", on_close)
+
 root.mainloop()

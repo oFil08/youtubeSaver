@@ -1,8 +1,18 @@
 import tkinter as tk
 from tkinter import ttk
 from pathlib import Path
+import os
+import sys
 
-from main import resource_path
+
+
+def resource_path(relative_path):
+    try:
+        base_path = sys._MEIPASS
+    except AttributeError:
+        base_path = os.path.abspath(".")
+
+    return os.path.join(base_path, relative_path)
 
 def open_progress_window(root, cancel_callback):
     window = tk.Toplevel(root)

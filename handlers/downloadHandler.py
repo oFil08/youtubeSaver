@@ -9,27 +9,6 @@ import winreg
 class DownloadCancelled(Exception):
     pass
 
-def get_default_browser():
-    try:
-        key = winreg.OpenKey(
-            winreg.HKEY_CURRENT_USER,
-            r"Software\Microsoft\Windows\Shell\Associations\UrlAssociations\https\UserChoice"
-        )
-
-        prog_id, _ = winreg.QueryValueEx(key, "ProgId")
-        winreg.CloseKey(key)
-
-        if "Chrome" in prog_id:
-            return "chrome"
-        elif "Firefox" in prog_id:
-            return "firefox"
-        elif "Edge" in prog_id or "MSEdge" in prog_id:
-            return "edge"
-
-    except Exception as e:
-        print("Could not detect default browser:", e)
-
-    return None
 
 def get_video_info(url, extract_flat=False):
     ydl_opts = {
