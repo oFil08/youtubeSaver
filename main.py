@@ -5,7 +5,7 @@ import os
 import sys
 
 from handlers import downloadBtnHandler
-
+from components.tooltip import ToolTip
 
 
 def resource_path(relative_path):
@@ -126,18 +126,50 @@ quality_combo.grid(
 
 # File name - separate frame using pack
 name_frame = ttk.Frame(main)
-name_frame.pack(fill="x", pady=5)
+name_frame.pack(fill="x", padx=10, pady=5)
 
-name_label = ttk.Label(
-    name_frame,
-    text="File name:"
-)
-name_label.pack(anchor="w")
+ttk.Label(name_frame, text="File name:").pack(side="left")
 
 name_entry = ttk.Entry(name_frame)
-name_entry.pack(fill="x", pady=3)
+name_entry.insert(0, "<title>")
+name_entry.pack(side="left", fill="x", expand=True, padx=(5, 5))
 
-name_entry.insert(0, "My Download")
+info_label = ttk.Label(
+    name_frame,
+    text="ⓘ",
+    foreground="#3498db",
+    cursor="question_arrow",
+    font=("Arial", 12, "bold")
+)
+info_label.pack(side="left")
+
+ToolTip(
+    info_label,
+    "Available placeholders:\n"
+    "<title> - Video title\n"
+    "<channel> - Channel name\n"
+    "<uploader> - Uploader name\n"
+    "<views> - View count\n"
+    "<likes> - Like count\n"
+    "<comments> - Comment count\n"
+    "<duration> - Video duration\n"
+    "<description> - Video description\n"
+    "<upload_date> - Upload date\n"
+    "<tags> - Video tags\n"
+    "<id> - Video ID\n"
+    "<ext> - File extension\n"
+    "<channel_id> - Channel ID\n"
+    "<resolution> - Video resolution\n"
+    "<fps> - Frames per second\n"
+    "<width> - Video width\n"
+    "<height> - Video height\n"
+    "<filesize> - File size\n"
+    "<webpage_url> - Video URL\n"
+    "<categories> - Video categories\n"
+    "<language> - Video language\n"
+    "<playlist> - Playlist name\n"
+    "<i> - Playlist video number"
+)
 
 
 # Output folder - separate frame using pack
